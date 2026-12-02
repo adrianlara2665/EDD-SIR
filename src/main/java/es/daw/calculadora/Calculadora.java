@@ -40,7 +40,11 @@ public class Calculadora {
                 System.out.print("Escribe el segundo numero: ");
                 segundo = teclado.nextDouble();
                 resultado = calcular(opcion, primero, segundo);
-                System.out.println("El resultado final es: " + resultado);
+                if (opcion == 4 && segundo == 0) {
+                    System.out.println("No se puede dividir entre cero");
+                } else {
+                    System.out.println("El resultado final es: " + resultado);
+                }
             } else if (opcion == 6 || opcion == 7 || opcion == 8 || opcion == 9
                     || opcion == 10 || opcion == 11 || opcion == 12 || opcion == 13
                     || opcion == 14) {
@@ -50,7 +54,11 @@ public class Calculadora {
                 resultado = calcular(opcion, primero, segundo);
 
                 if (opcion == 6) {
-                    System.out.println("La raiz es: " + resultado);
+                    if (Double.isNaN(resultado)) {
+                        System.out.println("No se puede calcular la raiz de un numero negativo");
+                    } else {
+                        System.out.println("La raiz es: " + resultado);
+                    }
                 }
                 if (opcion == 7) {
                     System.out.println("El seno de " + primero + " grados es " + resultado);
@@ -97,7 +105,7 @@ public class Calculadora {
             r = primero * segundo;
         } else if (opcion == 4) {
             if (segundo == 0) {
-                r = 0;
+                r = Double.NaN;
             } else {
                 r = primero / segundo;
             }
@@ -105,28 +113,28 @@ public class Calculadora {
             r = Math.pow(primero, segundo);
         } else if (opcion == 6) {
             if (primero < 0) {
-                r = Math.sqrt(primero * -1);
+                r = Double.NaN;
             } else {
                 r = Math.sqrt(primero);
             }
         } else if (opcion == 7) {
-            r = Math.sin(primero);
+            r = Math.sin(primero * Math.PI / 180);
         } else if (opcion == 8) {
-            r = Math.cos(primero * 3.14 / 180);
+            r = Math.cos(primero * Math.PI / 180);
         } else if (opcion == 9) {
             r = primero * 1.8 + 32;
         } else if (opcion == 10) {
-            r = primero - 32 / 1.8;
+            r = (primero - 32) / 1.8;
         } else if (opcion == 11) {
-            r = primero * 0.62;
+            r = primero * 0.621371;
         } else if (opcion == 12) {
-            r = primero * 1.6;
+            r = primero * 1.609344;
         } else if (opcion == 13) {
-            r = primero * 2.2;
+            r = primero * 2.20462262;
         } else if (opcion == 14) {
-            r = primero / 2.2;
+            r = primero / 2.20462262;
         }
 
         return r;
     }
-} 
+}
