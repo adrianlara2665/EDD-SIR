@@ -31,102 +31,184 @@ public class Calculadora {
             System.out.println("13. Kilogramos a libras");
             System.out.println("14. Libras a kilogramos");
             System.out.println("0. Salir");
-            System.out.print("Elige una opcion: ");
-            opcion = teclado.nextInt();
 
-            if (opcion == 1 || opcion == 2 || opcion == 3 || opcion == 4 || opcion == 5) {
-                System.out.print("Escribe el primer numero: ");
-                primero = teclado.nextDouble();
-                System.out.print("Escribe el segundo numero: ");
-                segundo = teclado.nextDouble();
-                resultado = calcular(opcion, primero, segundo);
-                System.out.println("El resultado final es: " + resultado);
-            } else if (opcion == 6 || opcion == 7 || opcion == 8 || opcion == 9
-                    || opcion == 10 || opcion == 11 || opcion == 12 || opcion == 13
-                    || opcion == 14) {
-                System.out.print("Escribe el valor: ");
-                primero = teclado.nextDouble();
-                segundo = 0;
-                resultado = calcular(opcion, primero, segundo);
+            try {
+                System.out.print("Elige una opción: ");
+                opcion = teclado.nextInt();
 
-                if (opcion == 6) {
-                    System.out.println("La raiz es: " + resultado);
+                switch (opcion) {
+                    case 1:
+                        System.out.print("Introduce el primer número: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Introduce el segundo número: ");
+                        segundo = teclado.nextDouble();
+                        resultado = sumar(primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 2:
+                        System.out.print("Introduce el primer número: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Introduce el segundo número: ");
+                        segundo = teclado.nextDouble();
+                        resultado = restar(primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 3:
+                        System.out.print("Introduce el primer número: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Introduce el segundo número: ");
+                        segundo = teclado.nextDouble();
+                        resultado = multiplicar(primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 4:
+                        System.out.print("Introduce el primer número: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Introduce el segundo número: ");
+                        segundo = teclado.nextDouble();
+                        resultado = dividir(primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 5:
+                        System.out.print("Introduce la base: ");
+                        primero = teclado.nextDouble();
+                        System.out.print("Introduce el exponente: ");
+                        segundo = teclado.nextDouble();
+                        resultado = potencia(primero, segundo);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 6:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = raizCuadrada(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 7:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = seno(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 8:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = coseno(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 9:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = celsiusAFahrenheit(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 10:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = fahrenheitACelsius(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 11:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = kilometrosAMillas(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 12:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = millasAKilometros(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 13:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = kilogramosALibras(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 14:
+                        System.out.print("Introduce un número: ");
+                        primero = teclado.nextDouble();
+                        resultado = librasAKilogramos(primero);
+                        System.out.println("El resultado final es: " + resultado);
+                        break;
+                    case 0:
+                        System.out.println("Gracias por usar la calculadora");
+                        break;
+                    default:
+                        System.out.println("Opción no válida");
+                        break;
                 }
-                if (opcion == 7) {
-                    System.out.println("El seno de " + primero + " grados es " + resultado);
-                }
-                if (opcion == 8) {
-                    System.out.println("El coseno de " + primero + " grados es " + resultado);
-                }
-                if (opcion == 9) {
-                    System.out.println(primero + " Celsius son " + resultado + " Fahrenheit");
-                }
-                if (opcion == 10) {
-                    System.out.println(primero + " Fahrenheit son " + resultado + " Celsius");
-                }
-                if (opcion == 11) {
-                    System.out.println(primero + " kilometros son " + resultado + " millas");
-                }
-                if (opcion == 12) {
-                    System.out.println(primero + " millas son " + resultado + " kilometros");
-                }
-                if (opcion == 13) {
-                    System.out.println(primero + " kilogramos son " + resultado + " libras");
-                }
-                if (opcion == 14) {
-                    System.out.println(primero + " libras son " + resultado + " kilogramos");
-                }
-            } else if (opcion == 0) {
-                System.out.println("Gracias por usar la calculadora");
-            } else {
-                System.out.println("Opcion no valida. Prueba otra vez.");
+            } catch (Exception e) {
+                System.out.println("Error: Entrada no válida. Por favor, introduce un número.");
+                teclado.nextLine(); // Limpiar el buffer del scanner
             }
-        } while (opcion != 0);
 
+        } while (opcion != 0);
+        
         teclado.close();
     }
 
-    public static double calcular(int opcion, double primero, double segundo) {
-        double r = -999;
+    public static double sumar(double primero, double segundo) {
+        return primero + segundo;
+    }
 
-        if (opcion == 1) {
-            r = primero + segundo;
-        } else if (opcion == 2) {
-            r = primero - segundo;
-        } else if (opcion == 3) {
-            r = primero * segundo;
-        } else if (opcion == 4) {
-            if (segundo == 0) {
-                r = 0;
-            } else {
-                r = primero / segundo;
-            }
-        } else if (opcion == 5) {
-            r = Math.pow(primero, segundo);
-        } else if (opcion == 6) {
-            if (primero < 0) {
-                r = Math.sqrt(primero * -1);
-            } else {
-                r = Math.sqrt(primero);
-            }
-        } else if (opcion == 7) {
-            r = Math.sin(primero);
-        } else if (opcion == 8) {
-            r = Math.cos(primero * 3.14 / 180);
-        } else if (opcion == 9) {
-            r = primero * 1.8 + 32;
-        } else if (opcion == 10) {
-            r = primero - 32 / 1.8;
-        } else if (opcion == 11) {
-            r = primero * 0.62;
-        } else if (opcion == 12) {
-            r = primero * 1.6;
-        } else if (opcion == 13) {
-            r = primero * 2.2;
-        } else if (opcion == 14) {
-            r = primero / 2.2;
+    public static double restar(double primero, double segundo) {
+        return primero - segundo;
+    }
+
+    public static double multiplicar(double primero, double segundo) {
+        return primero * segundo;
+    }
+
+    public static double dividir(double primero, double segundo) {
+        if (segundo == 0) {
+            return Double.NaN;
+        } else {
+            return primero / segundo;
         }
+    }
 
-        return r;
+    public static double potencia(double primero, double segundo) {
+        return Math.pow(primero, segundo);
+    }
+
+    public static double raizCuadrada(double primero) {
+        if (primero < 0) {
+            return Double.NaN;
+        } else {
+            return Math.sqrt(primero);
+        }
+    }
+
+    public static double seno(double primero) {
+        return Math.sin(primero * Math.PI / 180);
+    }
+
+    public static double coseno(double primero) {
+        return Math.cos(primero * Math.PI / 180);
+    }
+
+    public static double celsiusAFahrenheit(double primero) {
+        return primero * 1.8 + 32;
+    }
+
+    public static double fahrenheitACelsius(double primero) {
+        return (primero - 32) / 1.8;
+    }
+
+    public static double kilometrosAMillas(double primero) {
+        return primero * 0.621371;
+    }
+
+    public static double millasAKilometros(double primero) {
+        return primero * 1.609344;
+    }
+
+    public static double kilogramosALibras(double primero) {
+        return primero * 2.20462262;
+    }
+
+    public static double librasAKilogramos(double primero) {
+        return primero / 2.20462262;
     }
 }
