@@ -4,6 +4,10 @@ import java.util.Scanner;
 
 public class Calculadora {
 
+    /**
+     * Método principal de la calculadora
+     * @param args
+     */
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion = 88;
@@ -148,18 +152,42 @@ public class Calculadora {
         teclado.close();
     }
 
+    /**
+     * Método para sumar dos números
+     * @param primero Primer número
+     * @param segundo Segundo número
+     * @return Resultado de la suma
+     */
     public static double sumar(double primero, double segundo) {
         return primero + segundo;
     }
 
+    /**
+     * Método para restar dos números
+     * @param primero Primer número
+     * @param segundo Segundo número
+     * @return Resultado de la resta
+     */
     public static double restar(double primero, double segundo) {
         return primero - segundo;
     }
 
+    /**
+     * Método para multiplicar dos números
+     * @param primero Primer número
+     * @param segundo Segundo número
+     * @return Resultado de la multiplicación
+     */
     public static double multiplicar(double primero, double segundo) {
         return primero * segundo;
     }
 
+    /**
+     * Método para dividir dos números
+     * @param primero Primer número
+     * @param segundo Segundo número
+     * @return Resultado de la división
+     */
     public static double dividir(double primero, double segundo) {
         if (segundo == 0) {
             return Double.NaN;
@@ -168,10 +196,21 @@ public class Calculadora {
         }
     }
 
+    /**
+     * Método para calcular la potencia de un número
+     * @param primero Base
+     * @param segundo Exponente
+     * @return Resultado de la potencia
+     */
     public static double potencia(double primero, double segundo) {
         return Math.pow(primero, segundo);
     }
 
+    /**
+     * Método para calcular la raíz cuadrada de un número
+     * @param primero Número
+     * @return Resultado de la raíz cuadrada
+     */
     public static double raizCuadrada(double primero) {
         if (primero < 0) {
             return Double.NaN;
@@ -180,34 +219,74 @@ public class Calculadora {
         }
     }
 
+    /**
+     * Método para calcular el seno de un número
+     * @param primero Número en grados
+     * @return Resultado del seno
+     */
     public static double seno(double primero) {
         return Math.sin(primero * Math.PI / 180);
     }
 
+    /**
+     * Método para calcular el coseno de un número
+     * @param primero Número en grados
+     * @return Resultado del coseno
+     */
     public static double coseno(double primero) {
         return Math.cos(primero * Math.PI / 180);
     }
 
+    /**
+     * Método para convertir grados Celsius a grados Fahrenheit
+     * @param primero Temperatura en Celsius
+     * @return Temperatura en Fahrenheit
+     */
     public static double celsiusAFahrenheit(double primero) {
         return primero * 1.8 + 32;
     }
 
+    /**
+     * Método para convertir grados Fahrenheit a grados Celsius
+     * @param primero Temperatura en Fahrenheit
+     * @return Temperatura en Celsius
+     */
     public static double fahrenheitACelsius(double primero) {
         return (primero - 32) / 1.8;
     }
 
+    /**
+     * Método para convertir kilómetros a millas
+     * @param primero Distancia en kilómetros
+     * @return Distancia en millas
+     */
     public static double kilometrosAMillas(double primero) {
         return primero * 0.621371;
     }
 
+    /**
+     * Método para convertir millas a kilómetros
+     * @param primero Distancia en millas
+     * @return Distancia en kilómetros
+     */
     public static double millasAKilometros(double primero) {
         return primero * 1.609344;
     }
 
+    /**
+     * Método para convertir kilogramos a libras
+     * @param primero Peso en kilogramos
+     * @return Peso en libras
+     */
     public static double kilogramosALibras(double primero) {
         return primero * 2.20462262;
     }
 
+    /**
+     * Método para convertir libras a kilogramos
+     * @param primero Peso en libras
+     * @return Peso en kilogramos
+     */
     public static double librasAKilogramos(double primero) {
         return primero / 2.20462262;
     }

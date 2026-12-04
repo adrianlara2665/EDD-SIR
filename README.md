@@ -315,3 +315,11 @@ Error: Entrada no válida. Por favor, introduce un número.
 ```
 
 Después limpia el `Scanner` y vuelve a mostrar el menú.
+
+### Documentación (Javadoc)
+
+Para generar la documentación en la carpeta `docs`:
+
+```bash
+javadoc -d docs -encoding UTF-8 -charset UTF-8 -docencoding UTF-8 src\main\java\es\daw\calculadora\Calculadora.java
+```
